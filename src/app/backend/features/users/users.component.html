@@ -1,0 +1,95 @@
+<app-page-header title="Users" [breadcrumbs]="breadcrumbs" />
+
+<section class="users-card adm-panel">
+  <div class="toolbar">
+    <div class="filters" role="tablist" aria-label="Filter users by role">
+      @for (role of roleFilters; track role) {
+        <button
+          type="button"
+          class="filter-btn"
+          [class.active]="selectedRole() === role"
+          (click)="selectedRole.set(role)">
+          {{ role }}
+        </button>
+      }
+    </div>
+
+    <div class="toolbar-right">
+      <span class="count">{{ filteredUsers().length }} users</span>
+      <button type="button" class="btn-primary" (click)="showAddForm.set(!showAddForm())">
+        <mat-icon>{{ showAddForm() ? 'close' : 'person_add' }}</mat-icon>
+        <span>{{ showAddForm() ? 'Cancel' : 'Add User' }}</span>
+      </button>
+    </div>
+  </div>
+
+  @if (showAddForm()) {
+    <form class="add-row" (ngSubmit)="addUser()">
+      <input type="text" [(ngModel)]="newName" name="name" placeholder="Full Name" required />
+      <input type="email" [(ngModel)]="newEmail" name="email" placeholder="Email Address" required />
+      <select [(ngModel)]="newRole" name="role" aria-label="Role">
+        <option value="Admin">Admin</option>
+        <option value="Editor">Editor</option>
+        <option value="User">User</option>
+      </select>
+      <button type="submit" class="btn-primary">Create</button>
+    </form>
+  }
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Last Active</th>
+          <th class="right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (user of filteredUsers(); track user.id) {
+          <tr>
+            <td>
+              <div class="user-cell">
+                <span class="avatar">{{ initials(user.name) }}</span>
+                <div>
+                  <strong>{{ user.name }}</strong>
+                  <small>{{ user.email }}</small>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="role-badge" [class]="user.role.toLowerCase()">{{ user.role }}</span>
+            </td>
+            <td>
+              <button
+                type="button"
+                class="status-pill"
+                [class.active]="user.active"
+                (click)="toggleStatus(user.id)">
+                <span class="dot"></span>
+                <span>{{ user.active ? 'Active' : 'Inactive' }}</span>
+              </button>
+            </td>
+            <td class="muted">{{ user.lastActive }}</td>
+            <td class="right">
+              <button
+                type="button"
+                class="icon-btn danger"
+                title="Remove user"
+                aria-label="Remove user"
+                (click)="removeUser(user.id)">
+                <mat-icon>delete_outline</mat-icon>
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="empty">No users match your filter.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

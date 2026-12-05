@@ -1,0 +1,68 @@
+<app-page-header title="Contact Us" [breadcrumbs]="breadcrumbs" />
+
+<section class="contact-layout">
+  <article class="card adm-panel">
+    <h2>Recent Inquiries</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Sender</th>
+            <th>Subject</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of inquiries(); track item.id) {
+            <tr>
+              <td>
+                <strong>{{ item.name }}</strong>
+                <small>{{ item.email }}</small>
+              </td>
+              <td class="muted">{{ item.subject }}</td>
+              <td>
+                <button
+                  type="button"
+                  class="status-pill"
+                  [class.resolved]="item.resolved"
+                  (click)="toggleResolved(item.id)">
+                  {{ item.resolved ? 'Resolved' : 'New' }}
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <aside class="card adm-panel">
+    <h2>Contact Details</h2>
+    <form class="form-stack" (ngSubmit)="saveContactInfo()">
+      <div class="field">
+        <label for="contact-email">Support Email</label>
+        <input id="contact-email" type="email" [(ngModel)]="email" name="email" />
+      </div>
+
+      <div class="field">
+        <label for="contact-phone">Phone</label>
+        <input id="contact-phone" type="text" [(ngModel)]="phone" name="phone" />
+      </div>
+
+      <div class="field">
+        <label for="contact-address">Office Address</label>
+        <textarea id="contact-address" rows="3" [(ngModel)]="address" name="address"></textarea>
+      </div>
+
+      <div class="actions">
+        @if (saved()) {
+          <span class="saved">{{ saved() }}</span>
+        }
+        <button type="submit" class="btn-save">
+          <mat-icon>save</mat-icon>
+          <span>Save</span>
+        </button>
+      </div>
+    </form>
+  </aside>
+</section>

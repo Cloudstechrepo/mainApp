@@ -1,0 +1,26 @@
+<div class="confirm-dialog">
+  <div class="dialog-icon" aria-hidden="true">
+    <mat-icon>delete_forever</mat-icon>
+  </div>
+
+  <h2 class="dialog-title">{{ data.title || 'Confirm Delete' }}</h2>
+
+  <p class="dialog-message">
+    {{ data.message || 'Are you sure you want to delete this item? This action cannot be undone.' }}
+  </p>
+
+  @if (data.itemName) {
+    <div class="item-chip" [title]="data.itemName">{{ data.itemName }}</div>
+  }
+
+  <div class="dialog-actions">
+    <button mat-stroked-button type="button" (click)="cancel()">
+      {{ data.cancelText || 'Cancel' }}
+    </button>
+
+    <button mat-flat-button type="button" class="btn-danger" (click)="confirm()">
+      <mat-icon>delete_outline</mat-icon>
+      <span>{{ data.confirmText || 'Delete' }}</span>
+    </button>
+  </div>
+</div>

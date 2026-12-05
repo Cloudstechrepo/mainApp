@@ -1,0 +1,50 @@
+<nav class="sidebar" [class.collapsed]="collapsed()" aria-label="Admin navigation">
+  <div class="brand">
+    <span class="brand-logo">
+      <img src="favicon.png" alt="CloudsTech logo" />
+    </span>
+    @if (!collapsed()) {
+      <span class="brand-name">CloudsTech Admin</span>
+    }
+  </div>
+
+  <div class="groups">
+    @for (g of groups; track g.label) {
+      <section class="nav-section">
+        @if (!collapsed()) {
+          <div class="section-title">{{ g.label }}</div>
+        }
+        @if (g.items?.length) {
+          <ul class="items">
+            @for (i of g.items; track i.label) {
+              <li>
+                @if (i.route && !i.soon) {
+                  <a [routerLink]="i.route" routerLinkActive="active" [title]="i.label">
+                    <mat-icon>{{ i.icon }}</mat-icon>
+                    @if (!collapsed()) { <span class="txt">{{ i.label }}</span> }
+                    @if (i.badge && !collapsed()) { <span class="badge">{{ i.badge }}</span> }
+                  </a>
+                } @else {
+                  <span class="soon" [title]="i.label">
+                    <mat-icon>{{ i.icon }}</mat-icon>
+                    @if (!collapsed()) { <span class="txt">{{ i.label }}</span><em>Soon</em> }
+                  </span>
+                }
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    }
+  </div>
+
+  <div class="user">
+    <span class="avatar">{{ session.userInitials() }}</span>
+    @if (!collapsed()) {
+      <div class="user-meta">
+        <strong>{{ session.userName() }}</strong>
+        <small>{{ session.userEmail() }}</small>
+      </div>
+    }
+  </div>
+</nav>

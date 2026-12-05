@@ -55,17 +55,17 @@ export class ContactUsComponent implements OnInit, OnDestroy {
     },
     {
       title: 'Call Us',
-      value: '+91 XXXXX XXXXX',
+      value: '+91 9761392866, +91 8127599046, +91 7835981010',
       description: 'Monday – Friday, 9:00 AM – 6:00 PM',
       icon: 'phone',
-      link: 'tel:+91XXXXXXXXXX'
+      link: 'tel:+91 9761392866, +91 8127599046, +91 7835981010'
     },
     {
       title: 'Email Us',
-      value: 'info@yourcompany.com',
+      value: 'info@cloudstech.in',
       description: 'Send us your questions anytime.',
       icon: 'email',
-      link: 'mailto:info@yourcompany.com'
+      link: 'mailto:info@cloudstech.in'
     },
     {
       title: 'Business Hours',

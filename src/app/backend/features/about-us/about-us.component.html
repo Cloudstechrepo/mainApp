@@ -1,0 +1,38 @@
+<app-page-header title="About Us" [breadcrumbs]="breadcrumbs" />
+
+<section class="page-card adm-panel">
+  <div class="card-head">
+    <h2>Page Content</h2>
+    <label class="toggle-wrap">
+      <input type="checkbox" [checked]="published()" (change)="published.set(!published())" />
+      <span>{{ published() ? 'Published' : 'Draft' }}</span>
+    </label>
+  </div>
+
+  <form class="form-grid" (ngSubmit)="save()">
+    <div class="field">
+      <label for="about-heading">Heading</label>
+      <input id="about-heading" type="text" [(ngModel)]="heading" name="heading" />
+    </div>
+
+    <div class="field">
+      <label for="about-tagline">Tagline</label>
+      <input id="about-tagline" type="text" [(ngModel)]="tagline" name="tagline" />
+    </div>
+
+    <div class="field full">
+      <label for="about-summary">Overview</label>
+      <textarea id="about-summary" rows="4" [(ngModel)]="summary" name="summary"></textarea>
+    </div>
+
+    <div class="actions">
+      @if (saved()) {
+        <span class="saved">{{ saved() }}</span>
+      }
+      <button type="submit" class="btn-save">
+        <mat-icon>save</mat-icon>
+        <span>Save Changes</span>
+      </button>
+    </div>
+  </form>
+</section>

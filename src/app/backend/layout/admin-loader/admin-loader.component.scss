@@ -1,0 +1,31 @@
+.adm-loader-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2000;
+}
+
+.adm-loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1999;
+  background: rgb(15 23 42 / .24);
+  backdrop-filter: blur(1px);
+  display: grid;
+  place-items: center;
+}
+
+.adm-loader-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 24px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 10px 30px rgb(15 23 42 / .18);
+}

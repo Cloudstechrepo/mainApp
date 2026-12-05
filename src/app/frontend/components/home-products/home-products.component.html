@@ -1,7 +1,7 @@
 <section class="products py-5" aria-labelledby="products-title">
   <div class="container">
     <!-- Header -->
-    <header class="text-center mb-5">
+    <header class="text-center mb-4">
       <p class="products__eyebrow mb-2">{{ eyebrow() }}</p>
       <h2 id="products-title" class="products__title mb-3">
         {{ heading() }} <span class="products__title-accent">{{ headingAccent() }}</span>
@@ -11,65 +11,80 @@
     </header>
 
     @if (items().length === 0) {
-    <p class="text-center text-secondary">No products available right now.</p>
+      <p class="text-center text-secondary">No services available right now.</p>
     } @else {
-    <!-- Left arrow -->
-    <!-- <button type="button" class="slider__arrow slider__arrow--prev" aria-label="Previous products"
-      [disabled]="!canPrev()" (click)="scroll(-1)">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polyline points="15 6 9 12 15 18" />
-      </svg>
-    </button> -->
-    <!-- Cards -->
-    <div class="row g-4 slider__track" #track role="region" aria-label="Products" tabindex="0"
-      (scroll)="updateArrows()">
-      @for (product of items(); track product.id) {
-      <div class="col-12 col-md-6 col-xl-3">
-        <article class="product-card h-100">
-          <div class="product-card__media">
-            <img [src]="product.image" [alt]="product.name + ' preview'" loading="lazy" />
-          </div>
+      <div class="services-slider__controls">
+        <button
+          type="button"
+          class="services-slider__arrow"
+          aria-label="Previous service"
+          [disabled]="!canPrev()"
+          (click)="scroll(-1)">
+          <mat-icon aria-hidden="true">chevron_left</mat-icon>
+        </button>
 
-          <div class="product-card__body">
-            <div class="product-card__head">
-              @if (product.icon) {
-              <span class="product-card__icon" aria-hidden="true">
-                <mat-icon>{{ product.icon ?? 'apps' }}</mat-icon>
-              </span>
-              } @else {
-              <span class="product-card__icon product-card__icon--letter" aria-hidden="true">
-                {{ product.name.charAt(0) }}
-              </span>
-              }
-              <h3 class="product-card__title">{{ product.name }}</h3>
-            </div>
-
-            <!-- <p class="product-card__text">{{ product.description }}</p> -->
-
-            <a class="product-card__btn" [routerLink]="product.link"
-              [attr.aria-label]="buttonLabel() + ': ' + product.name">
-              {{ buttonLabel() }}
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="13 6 19 12 13 18" />
-              </svg>
-            </a>
-          </div>
-        </article>
+        <button
+          type="button"
+          class="services-slider__arrow"
+          aria-label="Next service"
+          [disabled]="!canNext()"
+          (click)="scroll(1)">
+          <mat-icon aria-hidden="true">chevron_right</mat-icon>
+        </button>
       </div>
-      }
-    </div>
-    <!-- Right arrow -->
-    <!-- <button type="button" class="slider__arrow slider__arrow--next" aria-label="Next products" [disabled]="!canNext()"
-      (click)="scroll(1)">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polyline points="9 6 15 12 9 18" />
-      </svg>
-    </button> -->
 
+      <div
+        class="services-slider__track"
+        #track
+        role="region"
+        aria-label="Services"
+        tabindex="0"
+        (scroll)="updateArrows()">
+        @for (product of items(); track product.id) {
+          <div class="services-slider__slide">
+            <article class="product-card h-100">
+              <div class="product-card__media">
+                <img [src]="product.image" [alt]="product.name + ' preview'" loading="lazy" />
+              </div>
+
+              <div class="product-card__body">
+                <div class="product-card__head">
+                  @if (product.icon) {
+                    <span class="product-card__icon" aria-hidden="true">
+                      <mat-icon>{{ product.icon ?? 'apps' }}</mat-icon>
+                    </span>
+                  } @else {
+                    <span class="product-card__icon product-card__icon--letter" aria-hidden="true">
+                      {{ product.name.charAt(0) }}
+                    </span>
+                  }
+                  <h3 class="product-card__title">{{ product.name }}</h3>
+                </div>
+
+                <a
+                  class="product-card__btn"
+                  [routerLink]="product.link"
+                  [attr.aria-label]="buttonLabel() + ': ' + product.name">
+                  {{ buttonLabel() }}
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="13 6 19 12 13 18" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+          </div>
+        }
+      </div>
     }
   </div>
 </section>

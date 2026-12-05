@@ -1,42 +1,33 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
- 
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { AdminLoaderService } from '../../../../backend/core/admin-loader.service';
+import { LoginService } from './login.service';
+
 @Component({
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, MatProgressSpinnerModule],
   selector: 'app-login',
   styleUrl: './login.scss',
   templateUrl: './login.html',
 })
 export class Login {
+  private readonly fb = inject(FormBuilder);
+  private readonly router = inject(Router);
+  private readonly loginService = inject(LoginService);
+  private readonly loader = inject(AdminLoaderService);
 
   showPassword = false;
   submitted = false;
-  currentUrl: string;
-  loginForm;
-  banner = {
-    title: 'Login',
-    subtitle: 'Have questions or need assistance? Get in touch with our team. We are here to help you find the right solutions for your business.'
-  };
+  isLoading = this.loader.isLoading;
+  currentUrl: string = this.router.url;
 
-
-  constructor(private fb: FormBuilder, private router: Router) {
-    this.currentUrl = this.router.url;
-    this.loginForm = this.fb.group({
-      email: ['', [
-        Validators.required,
-        Validators.email
-      ]],
-      password: ['', [
-        Validators.required,
-        Validators.minLength(6)
-      ]],
-      rememberMe: [false]
-    });
-  }
-
-
+  loginForm = this.fb.nonNullable.group({
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', [Validators.required, Validators.minLength(6)]],
+    rememberMe: [false],
+  });
 
   get f() {
     return this.loginForm.controls;
@@ -54,8 +45,14 @@ export class Login {
       return;
     }
 
-    console.log('Login Details:', this.loginForm.value);
-
-    // Integrate your Login API here
+    const { email, password } = this.loginForm.getRawValue();
+    this.loginService.login({ email, password }).subscribe({
+      next: () => {
+        this.router.navigate(['/admin/dashboard']);
+      },
+      error: () => {
+        // Error toaster is displayed by authInterceptor
+      },
+    });
   }
 }

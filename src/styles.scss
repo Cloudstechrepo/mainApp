@@ -1,11 +1,52 @@
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
-@use "bootstrap/scss/bootstrap";
+@use 'bootstrap/scss/bootstrap';
+
+html {
+  height: 100%;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: (
+        plain-family: "'Poppins', sans-serif",
+        brand-family: "'Poppins', sans-serif",
+      ),
+      density: 0,
+    )
+  );
+}
+
+body {
+  // Default the application to a light color theme. This can be changed to
+  // `dark` to enable the dark color theme, or to `light dark` to defer to the
+  // user's system settings.
+  color-scheme: light;
+
+  // Set a default background, font and text colors for the application using
+  // Angular Material's system-level CSS variables. Learn more about these
+  // variables at https://material.angular.dev/guide/system-variables
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  // Reset the user agent margin.
+  margin: 0;
+  height: 100%;
+}
+
 
 /* ============================================================
    GLOBAL CSS CUSTOM PROPERTIES — DARK / LIGHT THEME
    Modelled after cloudstrats.ai's deep midnight navy palette
    ============================================================ */
-   
+
 * {
   //font-family: 'Poppins', sans-serif;
   font-optical-sizing: auto;
@@ -13,6 +54,10 @@
 }
 
 :root {
+  --bs-font-sans-serif: 'Poppins', sans-serif;
+  --bs-body-font-family: 'Poppins', sans-serif;
+  --ag-font-family: 'Poppins', sans-serif;
+
   /* ---- Light Theme ---- */
   --bg-primary: #ffffff;
   --bg-secondary: #f8fafc;
@@ -50,7 +95,7 @@
 }
 
 body.dark-theme,
-[data-bs-theme="dark"] {
+[data-bs-theme='dark'] {
   /* ---- Dark Theme (Cloudstrats AI) ---- */
   --bg-primary: #576c4d;
   --bg-secondary: #576c4d;
@@ -63,7 +108,7 @@ body.dark-theme,
   --text-muted: #64748b;
 
   --border-color: #576c4d;
-  --border-header-color:#576c4d;
+  --border-header-color: #576c4d;
   --border-hover: #576c4d;
 
   --accent-cyan: #22d3ee;
@@ -95,8 +140,14 @@ html {
   scroll-behavior: smooth;
   @include mat.theme(
     (
-      color: (primary: mat.$azure-palette, tertiary: mat.$blue-palette),
-      typography: Roboto,
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: (
+        plain-family: "'Poppins', sans-serif",
+        brand-family: "'Poppins', sans-serif",
+      ),
       density: 0,
     )
   );
@@ -107,133 +158,159 @@ body {
   background: var(--bg-primary);
   color: var(--text-primary);
   font-family: 'Poppins', sans-serif;
-  transition: background-color 0.35s ease, color 0.35s ease;
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 .poppins-thin {
-  font-family: "Poppins", sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-weight: 100;
   font-style: normal;
 }
 
 .poppins-extralight {
-  font-family: "Poppins", sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-weight: 200;
   font-style: normal;
 }
 
 .poppins-light {
-  font-family: "Poppins", sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-weight: 300;
   font-style: normal;
 }
 
 .poppins-regular {
-  font-family: "Poppins", sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-weight: 400;
   font-style: normal;
 }
 
 .poppins-medium {
-  font-family: "Poppins", sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-weight: 500;
   font-style: normal;
 }
 
 .poppins-semibold {
-  font-family: "Poppins", sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-weight: 600;
   font-style: normal;
 }
 
 .poppins-bold {
-  font-family: "Poppins", sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-weight: 700;
   font-style: normal;
 }
 
 .poppins-extrabold {
-  font-family: "Poppins", sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-weight: 800;
   font-style: normal;
 }
 
 .poppins-black {
-  font-family: "Poppins", sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-weight: 900;
   font-style: normal;
 }
 
 .poppins-thin-italic {
-  font-family: "Poppins", sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-weight: 100;
   font-style: italic;
 }
 
 .poppins-extralight-italic {
-  font-family: "Poppins", sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-weight: 200;
   font-style: italic;
 }
 
 .poppins-light-italic {
-  font-family: "Poppins", sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-weight: 300;
   font-style: italic;
 }
 
 .poppins-regular-italic {
-  font-family: "Poppins", sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-weight: 400;
   font-style: italic;
 }
 
 .poppins-medium-italic {
-  font-family: "Poppins", sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-weight: 500;
   font-style: italic;
 }
 
 .poppins-semibold-italic {
-  font-family: "Poppins", sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-weight: 600;
   font-style: italic;
 }
 
 .poppins-bold-italic {
-  font-family: "Poppins", sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-weight: 700;
   font-style: italic;
 }
 
 .poppins-extrabold-italic {
-  font-family: "Poppins", sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-weight: 800;
   font-style: italic;
 }
 
 .poppins-black-italic {
-  font-family: "Poppins", sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-weight: 900;
   font-style: italic;
 }
 
-
-
- 
 body {
   margin: 0;
   min-height: 100%;
   background: var(--bg-primary);
   color: var(--text-primary);
-  font-family: 'Poppins', 'Segoe UI', Roboto, Arial, sans-serif !important;
-  transition: background-color 0.35s ease, color 0.35s ease;
+  font-family: 'Poppins', sans-serif !important;
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea,
+.ngx-charts text {
+  font-family: 'Poppins', sans-serif;
+}
+
+:where(p, label, h1, h2, h3, h4, h5, h6) {
+  color: #333;
+}
+
+/* Compact form inputs & placeholders globally */
+input:not([type='checkbox']):not([type='radio']),
+textarea,
+select,
+.form-control,
+.mat-mdc-input-element {
+  font-size: 12.5px !important;
+
+  &::placeholder {
+    font-size: 12px !important;
+  }
 }
 
 /* Material symbols vertical alignment */
@@ -254,10 +331,19 @@ body {
 }
 
 /* ---- Custom Scrollbar ---- */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--bg-primary); }
-::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: var(--accent-cyan); }
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-hover);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-cyan);
+}
 
 /* ---- Utility: gradient text ---- */
 .gradient-text {
@@ -266,7 +352,6 @@ body {
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
-
 
 .material-icons,
 .mat-icon {
@@ -281,4 +366,22 @@ body {
   -webkit-font-feature-settings: 'liga';
   font-feature-settings: 'liga';
   -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Angular Material Toaster Styles ---- */
+.mat-mdc-snack-bar-container.adm-toast {
+  --mat-snack-bar-container-color: transparent;
+  --mdc-snackbar-container-color: transparent;
+  margin: 14px 18px !important;
+
+  .mdc-snackbar__surface {
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    min-width: 0 !important;
+  }
+
+  .mat-mdc-snack-bar-label {
+    padding: 0 !important;
+  }
 }

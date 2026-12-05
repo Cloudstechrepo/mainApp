@@ -30,7 +30,7 @@ export class ThemeService {
       const isDark = this.darkMode();
       const themeName = isDark ? 'dark' : 'light';
 
-      localStorage.setItem('nbtech_theme', themeName);
+      localStorage.setItem('cloudstech_theme', themeName);
 
       document.body.classList.toggle('dark-theme', isDark);
       document.body.classList.toggle('light-theme', !isDark);
@@ -48,7 +48,7 @@ export class ThemeService {
     }
 
     const saved =
-      localStorage.getItem('nbtech_theme') ??
+      localStorage.getItem('cloudstech_theme') ??
       localStorage.getItem('theme');
 
     // Use the saved preference when available.

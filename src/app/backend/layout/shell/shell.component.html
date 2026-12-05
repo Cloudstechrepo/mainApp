@@ -1,0 +1,15 @@
+<div class="adm-shell" [class.adm-collapsed]="collapsed()">
+  <aside class="adm-side">
+    <app-sidebar [collapsed]="collapsed()" />
+  </aside>
+
+  <main class="adm-main">
+    <app-admin-header [collapsed]="collapsed()" (toggleSidebar)="collapsed.set(!collapsed())" />
+
+    <div class="adm-workspace">
+      <router-outlet />
+    </div>
+
+    <app-admin-footer />
+  </main>
+</div>

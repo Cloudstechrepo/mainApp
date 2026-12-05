@@ -32,10 +32,21 @@ export const FRONTEND_ROUTES: Routes = [
                         .then(m => m.MissionComponent)
             },
             {
-                path: 'our-products',
+                path: 'our-services',
                 loadComponent: () =>
                     import('./components/pages/our-products/our-products.component')
                         .then(m => m.OurProductsComponent)
+            },
+            {
+                path: 'our-products',
+                redirectTo: 'our-services',
+                pathMatch: 'full'
+            },
+            {
+                path: 'serviceDetails/:slug',
+                loadComponent: () =>
+                    import('./components/pages/product-details/product-details.component')
+                        .then(m => m.ProductDetailsComponent)
             },
             {
                 path: 'productDetails/:slug',

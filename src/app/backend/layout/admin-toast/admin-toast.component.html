@@ -1,0 +1,14 @@
+<div class="toast-card" [class]="data.tone" role="status">
+  <span class="toast-icon">
+    <mat-icon>{{ meta.icon }}</mat-icon>
+  </span>
+
+  <div class="toast-body">
+    <strong class="toast-title">{{ data.title || meta.title }}</strong>
+    <p class="toast-msg">{{ data.message }}</p>
+  </div>
+
+  <button type="button" class="toast-close" (click)="dismiss()" aria-label="Close notification">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>

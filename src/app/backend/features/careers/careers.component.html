@@ -1,0 +1,66 @@
+<app-page-header title="Careers" [breadcrumbs]="breadcrumbs" />
+
+<section class="card adm-panel">
+  <div class="toolbar">
+    <h2>Job Openings ({{ filteredJobs().length }})</h2>
+    <button type="button" class="btn-primary" (click)="showForm.set(!showForm())">
+      <mat-icon>{{ showForm() ? 'close' : 'add' }}</mat-icon>
+      <span>{{ showForm() ? 'Cancel' : 'Add Opening' }}</span>
+    </button>
+  </div>
+
+  @if (showForm()) {
+    <form class="add-row" (ngSubmit)="addJob()">
+      <input type="text" [(ngModel)]="newTitle" name="title" placeholder="Job Title" required />
+      <input type="text" [(ngModel)]="newDepartment" name="department" placeholder="Department" required />
+      <input type="text" [(ngModel)]="newLocation" name="location" placeholder="Location" />
+      <button type="submit" class="btn-primary">Post</button>
+    </form>
+  }
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Role</th>
+          <th>Department</th>
+          <th>Location</th>
+          <th>Status</th>
+          <th class="right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (job of filteredJobs(); track job.id) {
+          <tr>
+            <td><strong>{{ job.title }}</strong></td>
+            <td class="muted">{{ job.department }}</td>
+            <td class="muted">{{ job.location }}</td>
+            <td>
+              <button
+                type="button"
+                class="status-pill"
+                [class.active]="job.open"
+                (click)="toggleOpen(job.id)">
+                {{ job.open ? 'Open' : 'Closed' }}
+              </button>
+            </td>
+            <td class="right">
+              <button
+                type="button"
+                class="icon-btn"
+                title="Remove opening"
+                aria-label="Remove opening"
+                (click)="removeJob(job.id)">
+                <mat-icon>delete_outline</mat-icon>
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="empty">No job openings match your search.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

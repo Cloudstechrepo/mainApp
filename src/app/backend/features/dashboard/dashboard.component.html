@@ -1,0 +1,98 @@
+<app-page-header title="Dashboard" [breadcrumbs]="breadcrumbs" />
+
+<section class="kpi-grid">
+  @for (kpi of kpis; track kpi.label) {
+    <article class="kpi-card adm-panel">
+      <div class="kpi-top">
+        <span class="kpi-label">{{ kpi.label }}</span>
+        <span class="kpi-icon" [class]="kpi.tone">
+          <mat-icon>{{ kpi.icon }}</mat-icon>
+        </span>
+      </div>
+      <div class="kpi-value">{{ kpi.value }}</div>
+      <div class="kpi-delta">{{ kpi.delta }}</div>
+    </article>
+  }
+</section>
+
+<section class="charts-grid">
+  <article class="chart-card adm-panel">
+    <div class="chart-head">
+      <div>
+        <h2>User &amp; Traffic Growth</h2>
+      </div>
+    </div>
+    <div class="chart-box">
+      <ngx-charts-line-chart
+        [results]="lineData"
+        [scheme]="chartScheme"
+        [xAxis]="true"
+        [yAxis]="true"
+        [legend]="false"
+        [showXAxisLabel]="true"
+        [showYAxisLabel]="true"
+        xAxisLabel="Month"
+        yAxisLabel="Count"
+        [autoScale]="true">
+      </ngx-charts-line-chart>
+    </div>
+  </article>
+
+  <article class="chart-card adm-panel">
+    <div class="chart-head">
+      <div>
+        <h2>Monthly Registrations</h2>
+      </div>
+    </div>
+    <div class="chart-box">
+      <ngx-charts-bar-vertical
+        [results]="barData"
+        [scheme]="chartScheme"
+        [xAxis]="true"
+        [yAxis]="true"
+        [legend]="false"
+        [showXAxisLabel]="true"
+        [showYAxisLabel]="true"
+        xAxisLabel="Month"
+        yAxisLabel="Signups"
+        [roundEdges]="true">
+      </ngx-charts-bar-vertical>
+    </div>
+  </article>
+
+  <article class="chart-card adm-panel">
+    <div class="chart-head">
+      <div>
+        <h2>Resource Utilization</h2>
+      </div>
+    </div>
+    <div class="chart-box">
+      <ngx-charts-gauge
+        [results]="gaugeData"
+        [scheme]="chartScheme"
+        [min]="0"
+        [max]="100"
+        units="%"
+        [legend]="false"
+        [showAxis]="true">
+      </ngx-charts-gauge>
+    </div>
+  </article>
+
+  <article class="chart-card adm-panel">
+    <div class="chart-head">
+      <div>
+        <h2>Content Distribution</h2>
+      </div>
+    </div>
+    <div class="chart-box">
+      <ngx-charts-pie-chart
+        [results]="pieData"
+        [scheme]="chartScheme"
+        [legend]="false"
+        [labels]="true"
+        [doughnut]="false">
+      </ngx-charts-pie-chart>
+    </div>
+  </article>
+</section>

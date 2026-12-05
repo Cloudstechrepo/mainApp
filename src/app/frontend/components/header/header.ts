@@ -20,7 +20,7 @@ export class Header {
     { label: 'About Us', href: '/about-us' },
     { label: 'Vision', href: '/vision' },
     { label: 'Mission', href: '/mission' },
-    { label: 'Our Products', href: '/our-products' },
+    { label: 'Our Services', href: '/our-services' },
     { label: 'Careers', href: '/careers' },
     { label: 'Contact Us', href: '/contactus' },
   ];

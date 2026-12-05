@@ -1,0 +1,61 @@
+<section class="adm-panel section-card">
+  <div class="section-head">
+    <h2>
+      <mat-icon>stars</mat-icon>
+      <span>Why Choose Us ({{ reasons().length }})</span>
+    </h2>
+  </div>
+
+  <form class="form-grid" [formGroup]="reasonForm" (ngSubmit)="submitReason()">
+    <mat-form-field appearance="outline" floatLabel="always">
+      <mat-label>Title</mat-label>
+      <mat-icon matPrefix>title</mat-icon>
+      <input matInput formControlName="title" placeholder="Enter feature title" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" floatLabel="always">
+      <mat-label>Material Icon Name</mat-label>
+      <mat-icon matPrefix>{{ reasonForm.controls.icon.value || 'stars' }}</mat-icon>
+      <input matInput formControlName="icon" placeholder="e.g. verified_user, speed" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" floatLabel="always" class="full">
+      <mat-label>Description</mat-label>
+      <mat-icon matPrefix>description</mat-icon>
+      <textarea matInput rows="2" formControlName="description" placeholder="Enter feature description"></textarea>
+    </mat-form-field>
+
+    <div class="actions full">
+      <button mat-stroked-button type="button" (click)="resetForm()">
+        <mat-icon>{{ editingId() !== null ? 'close' : 'refresh' }}</mat-icon>
+        <span>{{ editingId() !== null ? 'Cancel Edit' : 'Reset' }}</span>
+      </button>
+      <button mat-flat-button color="primary" type="submit">
+        <mat-icon>{{ editingId() !== null ? 'save' : 'add' }}</mat-icon>
+        <span>{{ editingId() !== null ? 'Update Item' : 'Add Item' }}</span>
+      </button>
+    </div>
+  </form>
+
+  <div class="reasons-grid">
+    @for (item of reasons(); track item.id) {
+      <article class="reason-card">
+        <div class="reason-top">
+          <span class="reason-icon">
+            <mat-icon>{{ item.icon }}</mat-icon>
+          </span>
+          <strong>{{ item.title }}</strong>
+          <div class="reason-actions">
+            <button mat-icon-button type="button" color="primary" aria-label="Edit item" (click)="editReason(item)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button type="button" color="warn" aria-label="Delete item" (click)="deleteReason(item)">
+              <mat-icon>delete_outline</mat-icon>
+            </button>
+          </div>
+        </div>
+        <p>{{ item.description }}</p>
+      </article>
+    }
+  </div>
+</section>

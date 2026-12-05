@@ -106,8 +106,16 @@ $ease: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 section.contact__social {
-    padding: 2rem;
-    background-color: #101d39;
+    padding: 2.25rem 1.5rem;
+    background: linear-gradient(180deg, #eef4ff 0%, #f5f9ff 100%);
+    border-top: 1px solid #dde8f8;
+    border-bottom: 1px solid #dde8f8;
+
+    .contact__text,
+    p {
+      color: $dark;
+      font-weight: 500;
+    }
 }
 
 /* ---------- social ---------- */
@@ -142,14 +150,16 @@ section.contact__social {
 
 /* ================= LINKS ================= */
 .links {
-  padding: 70px 0 50px;
-  background: $dark;
+  padding: 60px 0 46px;
+  background: #f8fbff;
+  border-bottom: 1px solid #e2ecfb;
 
   &__col {
     h4 {
-      margin: 0 0 20px;
+      margin: 0 0 18px;
       font-size: 17px;
       font-weight: 600;
+      color: $dark;
     }
 
     ul {
@@ -159,11 +169,11 @@ section.contact__social {
     }
 
     li + li {
-      margin-top: 12px;
+      margin-top: 11px;
     }
 
     a {
-      color: rgba($white, 0.7);
+      color: #475569;
       font-size: 14.5px;
       text-decoration: none;
       transition: color 0.25s $ease, padding-left 0.25s $ease;

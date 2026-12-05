@@ -1,0 +1,48 @@
+<header class="adm-topbar">
+  <div class="adm-topbar-left">
+    <button
+      mat-icon-button
+      type="button"
+      class="adm-menu-btn"
+      (click)="toggleSidebar.emit()"
+      [matTooltip]="collapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+      aria-label="Toggle sidebar">
+      <mat-icon>menu</mat-icon>
+    </button>
+
+    <label class="adm-search" aria-label="Search">
+      <input
+        type="search"
+        placeholder="search"
+        [value]="theme.searchQuery()"
+        (input)="onSearch($event)" />
+      <mat-icon>search</mat-icon>
+    </label>
+  </div>
+
+  <div class="adm-topbar-right">
+    <button
+      mat-icon-button
+      type="button"
+      class="adm-theme-btn"
+      (click)="theme.toggle()"
+      [matTooltip]="theme.mode() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+      aria-label="Switch theme">
+      <mat-icon>{{ theme.mode() === 'dark' ? 'dark_mode' : 'light_mode' }}</mat-icon>
+    </button>
+
+    <button
+      mat-icon-button
+      type="button"
+      class="adm-menu-btn"
+      (click)="logout()"
+      matTooltip="Sign out"
+      aria-label="Sign out">
+      <mat-icon>logout</mat-icon>
+    </button>
+
+    <span class="adm-top-avatar" [title]="session.userName() + ' (' + session.userEmail() + ')'">
+      {{ session.userInitials() }}
+    </span>
+  </div>
+</header>

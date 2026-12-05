@@ -1,0 +1,89 @@
+<section class="adm-panel section-card">
+  <div class="section-head">
+    <h2>
+      <mat-icon>info</mat-icon>
+      <span>About Section</span>
+    </h2>
+  </div>
+
+  <form class="form-grid" [formGroup]="aboutForm" (ngSubmit)="saveAboutSection()">
+    <mat-form-field appearance="outline" floatLabel="always">
+      <mat-label>Heading Prefix</mat-label>
+      <mat-icon matPrefix>title</mat-icon>
+      <input matInput formControlName="titleDark" placeholder="Enter heading prefix" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" floatLabel="always">
+      <mat-label>Heading Accent</mat-label>
+      <mat-icon matPrefix>auto_awesome</mat-icon>
+      <input matInput formControlName="titleAccent" placeholder="Enter accent word" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" floatLabel="always" class="full">
+      <mat-label>Image Alt Text</mat-label>
+      <mat-icon matPrefix>short_text</mat-icon>
+      <input matInput formControlName="imageAlt" placeholder="Enter image alt text" />
+    </mat-form-field>
+
+    <div class="image-upload-field full">
+      <span class="upload-label">
+        <mat-icon>image</mat-icon>
+        <span>About Section Image</span>
+      </span>
+
+      <input
+        #aboutImageInput
+        type="file"
+        accept="image/*"
+        hidden
+        (change)="onImageSelected($event, aboutImageInput)" />
+
+      @if (uploadedImageUrl()) {
+        <div class="image-preview-box">
+          <div class="preview-thumb">
+            <img
+              [src]="uploadedImageUrl()"
+              alt="About preview"
+              title="Click to preview"
+              (click)="openPreview()" />
+            <button
+              type="button"
+              class="remove-img-btn"
+              aria-label="Remove image"
+              (click)="removeImage(aboutImageInput)">
+              <mat-icon>close</mat-icon>
+            </button>
+          </div>
+          <span class="cdn-url">{{ uploadedImageUrl() }}</span>
+        </div>
+      } @else {
+        <button
+          type="button"
+          class="upload-dropzone"
+          [disabled]="uploadingImage()"
+          (click)="aboutImageInput.click()">
+          @if (uploadingImage()) {
+            <mat-spinner diameter="20"></mat-spinner>
+            <span>Uploading about image...</span>
+          } @else {
+            <mat-icon>cloud_upload</mat-icon>
+            <span>Click to upload about section image</span>
+          }
+        </button>
+      }
+    </div>
+
+    <mat-form-field appearance="outline" floatLabel="always" class="full">
+      <mat-label>About Content</mat-label>
+      <mat-icon matPrefix>description</mat-icon>
+      <textarea matInput rows="3" formControlName="description" placeholder="Enter about section description"></textarea>
+    </mat-form-field>
+
+    <div class="actions full">
+      <button mat-flat-button color="primary" type="submit" [disabled]="uploadingImage()">
+        <mat-icon>save</mat-icon>
+        <span>Save About Section</span>
+      </button>
+    </div>
+  </form>
+</section>

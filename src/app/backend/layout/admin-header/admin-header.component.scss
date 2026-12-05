@@ -1,0 +1,98 @@
+:host {
+  display: block;
+  flex-shrink: 0;
+}
+
+.adm-topbar {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 24px;
+  background: var(--adm-surface);
+  border-bottom: 1px solid var(--adm-border);
+}
+
+.adm-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.adm-menu-btn {
+  color: var(--adm-text-muted);
+}
+
+.adm-search {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 340px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-md);
+  background: var(--adm-surface);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:focus-within {
+    border-color: var(--adm-accent);
+    box-shadow: 0 0 0 3px var(--adm-accent-soft);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--adm-text);
+    font: inherit;
+    font-size: 13.5px;
+
+    &::placeholder {
+      color: var(--adm-text-muted);
+    }
+  }
+
+  mat-icon {
+    font-size: 19px;
+    width: 19px;
+    height: 19px;
+    color: var(--adm-text-muted);
+    flex-shrink: 0;
+  }
+}
+
+.adm-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.adm-theme-btn {
+  color: var(--adm-accent);
+}
+
+.adm-top-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #167ce8, #106ed6);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+
+@media (max-width: 900px) {
+  .adm-topbar {
+    padding: 0 14px;
+  }
+}

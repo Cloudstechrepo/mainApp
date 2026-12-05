@@ -1,0 +1,34 @@
+<app-page-header title="Mission" [breadcrumbs]="breadcrumbs" />
+
+<section class="page-card adm-panel">
+  <div class="card-head">
+    <h2>Mission Statement</h2>
+  </div>
+
+  <form class="form-grid" (ngSubmit)="save()">
+    <div class="field">
+      <label for="mission-title">Section Title</label>
+      <input id="mission-title" type="text" [(ngModel)]="title" name="title" />
+    </div>
+
+    <div class="field">
+      <label for="mission-focus">Primary Focus</label>
+      <input id="mission-focus" type="text" [(ngModel)]="focus" name="focus" />
+    </div>
+
+    <div class="field full">
+      <label for="mission-statement">Mission Statement</label>
+      <textarea id="mission-statement" rows="4" [(ngModel)]="statement" name="statement"></textarea>
+    </div>
+
+    <div class="actions">
+      @if (saved()) {
+        <span class="saved">{{ saved() }}</span>
+      }
+      <button type="submit" class="btn-save">
+        <mat-icon>save</mat-icon>
+        <span>Save Changes</span>
+      </button>
+    </div>
+  </form>
+</section>

@@ -1,0 +1,133 @@
+@use '@angular/material' as mat;
+
+// Material theme for one mode
+@mixin adm-material($type) {
+  @include mat.theme((
+    color: (primary: mat.$azure-palette, tertiary: mat.$blue-palette, theme-type: $type),
+    typography: (plain-family: "'Poppins', sans-serif", brand-family: "'Poppins', sans-serif"),
+    density: 0
+  ));
+}
+
+// Shared (non-colour) tokens
+html[data-admin-theme] {
+  --adm-radius-lg: 10px;
+  --adm-radius-md: 6px;
+  --adm-gap: 12px;
+  --adm-sidebar-w: 240px;
+  --adm-sidebar-w-collapsed: 72px;
+
+  // Compact Angular Material form field input & label tokens (keeps label notch aligned)
+  --mat-form-field-container-text-size: 12.5px;
+  --mat-form-field-outlined-label-text-size: 12.5px;
+}
+
+// ---------- LIGHT ----------
+html[data-admin-theme='light'] {
+  color-scheme: light;
+  @include adm-material(light);
+
+  --adm-bg:                  #f4f7fb;
+  --adm-surface:             #ffffff;
+  --adm-surface-2:           #f8fafd;
+  --adm-border:              #e2e8f0;
+  --adm-input-border:        #d5dde8;
+  --adm-text:                #333333;
+  --adm-text-muted:          #64748b;
+  --adm-accent:              #147be6;
+  --adm-accent-hover:        #0f69c9;
+  --adm-accent-soft:         #e8f2fd;
+  --adm-success:             #0f8a4f;
+  --adm-danger:              #d1293d;
+  --adm-shadow:              0 2px 10px rgb(15 23 42 / .05);
+
+  // Solid blue sidebar matching reference admin panel
+  --adm-sidebar-bg:          linear-gradient(180deg, #167ce8 0%, #106ed6 100%);
+  --adm-sidebar-text:        rgb(255 255 255 / .92);
+  --adm-sidebar-muted:       rgb(255 255 255 / .64);
+  --adm-sidebar-hover:       rgb(255 255 255 / .12);
+  --adm-sidebar-divider:     rgb(255 255 255 / .14);
+  --adm-sidebar-active-bg:   #ffffff;
+  --adm-sidebar-active-text: #147be6;
+
+  .adm-main p,
+  .adm-main label,
+  .adm-main h1,
+  .adm-main h2,
+  .adm-main h3,
+  .adm-main h4,
+  .adm-main h5,
+  .adm-main h6,
+  .mat-mdc-dialog-container p,
+  .mat-mdc-dialog-container label,
+  .mat-mdc-dialog-container h1,
+  .mat-mdc-dialog-container h2,
+  .mat-mdc-dialog-container h3 {
+    color: #333333;
+  }
+}
+
+// ---------- DARK ----------
+html[data-admin-theme='dark'] {
+  color-scheme: dark;
+  @include adm-material(dark);
+
+  --adm-bg:                  #0b1322;
+  --adm-surface:             #111c30;
+  --adm-surface-2:           #16243d;
+  --adm-border:              #223250;
+  --adm-input-border:        #2b3e61;
+  --adm-text:                #e8eefb;
+  --adm-text-muted:          #96a8c6;
+  --adm-accent:              #3b9eff;
+  --adm-accent-hover:        #5cb0ff;
+  --adm-accent-soft:         #143056;
+  --adm-success:             #34d58a;
+  --adm-danger:              #ff6b7d;
+  --adm-shadow:              0 2px 10px rgb(0 0 0 / .25);
+
+  --adm-sidebar-bg:          linear-gradient(180deg, #102a4e 0%, #0b1f3b 100%);
+  --adm-sidebar-text:        rgb(232 238 251 / .9);
+  --adm-sidebar-muted:       rgb(159 176 204 / .65);
+  --adm-sidebar-hover:       rgb(255 255 255 / .08);
+  --adm-sidebar-divider:     rgb(255 255 255 / .1);
+  --adm-sidebar-active-bg:   #19365c;
+  --adm-sidebar-active-text: #60b0ff;
+}
+
+html[data-admin-theme] body { background: var(--adm-bg); margin: 0; }
+
+// Global compact sizing for Material and native admin inputs/placeholders
+html[data-admin-theme] {
+  .mat-mdc-form-field {
+    .mat-mdc-input-element {
+      font-size: 12.5px !important;
+    }
+
+    .mat-mdc-input-element::placeholder {
+      font-size: 12px !important;
+    }
+
+    mat-label {
+      color: var(--adm-text);
+    }
+  }
+
+  input:not([type='checkbox']):not([type='radio']),
+  textarea,
+  select {
+    font-size: 12.5px;
+
+    &::placeholder {
+      font-size: 12px;
+    }
+  }
+}
+
+// shared panel look used by every admin card
+.adm-panel {
+  background: var(--adm-surface);
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-lg);
+  box-shadow: var(--adm-shadow);
+}

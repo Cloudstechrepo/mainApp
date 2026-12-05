@@ -1,0 +1,22 @@
+:host {
+  display: block;
+  flex-shrink: 0;
+}
+
+.adm-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 24px;
+  background: var(--adm-surface);
+  border-top: 1px solid var(--adm-border);
+  font-size: 11.5px;
+  color: var(--adm-text-muted);
+}
+
+@media (max-width: 900px) {
+  .adm-footer {
+    padding: 8px 14px;
+  }
+}

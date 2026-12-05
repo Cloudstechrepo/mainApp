@@ -1,0 +1,80 @@
+<section class="why-us py-5" aria-labelledby="why-choose-us-title">
+  <div class="why-us__glow why-us__glow--left" aria-hidden="true"></div>
+  <div class="why-us__glow why-us__glow--right" aria-hidden="true"></div>
+
+  <div class="container position-relative">
+    <header class="why-us__header text-center mx-auto mb-4">
+      <span class="why-us__eyebrow">{{ eyebrow() }}</span>
+      <h2 id="why-choose-us-title" class="why-us__title mt-3 mb-3">
+        {{ heading() }}
+        <span class="why-us__accent">{{ headingAccent() }}</span>
+      </h2>
+      <p class="why-us__subtitle mb-3">{{ subtitle() }}</p>
+      <span class="why-us__bar" aria-hidden="true"></span>
+    </header>
+
+    <div class="why-slider__controls">
+      <button
+        type="button"
+        class="why-slider__arrow"
+        aria-label="Previous card"
+        [disabled]="!canPrev()"
+        (click)="scroll(-1)">
+        <mat-icon aria-hidden="true">chevron_left</mat-icon>
+      </button>
+
+      <button
+        type="button"
+        class="why-slider__arrow"
+        aria-label="Next card"
+        [disabled]="!canNext()"
+        (click)="scroll(1)">
+        <mat-icon aria-hidden="true">chevron_right</mat-icon>
+      </button>
+    </div>
+
+    <div
+      class="why-slider__track"
+      #track
+      role="region"
+      aria-label="Why Choose Us cards"
+      tabindex="0"
+      (scroll)="updateArrows()">
+      @for (item of features(); track item.number) {
+        <div class="why-slider__slide">
+          <article class="why-card h-100">
+            <div class="why-card__top">
+              <span class="why-card__icon" aria-hidden="true">
+                <mat-icon>{{ item.icon }}</mat-icon>
+              </span>
+              <span class="why-card__num">{{ item.number }}</span>
+            </div>
+
+            <h3 class="why-card__title">{{ item.title }}</h3>
+            <p class="why-card__desc">{{ item.description }}</p>
+
+            <div class="why-card__foot">
+              <span class="why-card__chip">{{ item.highlight }}</span>
+            </div>
+          </article>
+        </div>
+      }
+    </div>
+
+    <div class="trust-strip mt-5">
+      <div class="trust-strip__metrics">
+        @for (m of metrics(); track m.label) {
+          <div class="trust-strip__item">
+            <strong>{{ m.value }}</strong>
+            <span>{{ m.label }}</span>
+          </div>
+        }
+      </div>
+
+      <a routerLink="/contactus" class="trust-strip__cta">
+        <span>Start a Project</span>
+        <mat-icon aria-hidden="true">arrow_forward</mat-icon>
+      </a>
+    </div>
+  </div>
+</section>

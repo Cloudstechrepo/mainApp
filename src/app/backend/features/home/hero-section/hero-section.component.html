@@ -1,0 +1,124 @@
+<section class="adm-panel section-card">
+  <div class="section-head">
+    <h2>
+      <mat-icon>view_carousel</mat-icon>
+      <span>Hero Section ({{ slides().length }} Slides)</span>
+    </h2>
+  </div>
+
+  <form class="form-grid" [formGroup]="heroForm" (ngSubmit)="submitSlide()">
+    <mat-form-field appearance="outline" floatLabel="always">
+      <mat-label>Eyebrow Label</mat-label>
+      <mat-icon matPrefix>label</mat-icon>
+      <input matInput formControlName="eyebrow" placeholder="Enter eyebrow label" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" floatLabel="always">
+      <mat-label>Slide Title</mat-label>
+      <mat-icon matPrefix>title</mat-icon>
+      <input matInput formControlName="title" placeholder="Enter slide title" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" floatLabel="always">
+      <mat-label>CTA Button Label</mat-label>
+      <mat-icon matPrefix>smart_button</mat-icon>
+      <input matInput formControlName="ctaLabel" placeholder="Enter button label" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" floatLabel="always">
+      <mat-label>CTA Link</mat-label>
+      <mat-icon matPrefix>link</mat-icon>
+      <input matInput formControlName="ctaHref" placeholder="Enter button link" />
+    </mat-form-field>
+
+    <div class="image-upload-field full">
+      <span class="upload-label">
+        <mat-icon>image</mat-icon>
+        <span>Hero Banner Image</span>
+      </span>
+
+      <input
+        #heroImageInput
+        type="file"
+        accept="image/*"
+        hidden
+        (change)="onImageSelected($event, heroImageInput)" />
+
+      @if (uploadedImageUrl()) {
+        <div class="image-preview-box">
+          <div class="preview-thumb">
+            <img
+              [src]="uploadedImageUrl()"
+              alt="Hero slide preview"
+              title="Click to preview"
+              (click)="openPreview(uploadedImageUrl(), heroForm.controls.title.value || 'Hero Banner')" />
+            <button
+              type="button"
+              class="remove-img-btn"
+              aria-label="Remove image"
+              (click)="removeImage(heroImageInput)">
+              <mat-icon>close</mat-icon>
+            </button>
+          </div>
+          <span class="cdn-url">{{ uploadedImageUrl() }}</span>
+        </div>
+      } @else {
+        <button
+          type="button"
+          class="upload-dropzone"
+          [disabled]="uploadingImage()"
+          (click)="heroImageInput.click()">
+          @if (uploadingImage()) {
+            <mat-spinner diameter="20"></mat-spinner>
+            <span>Uploading hero image...</span>
+          } @else {
+            <mat-icon>cloud_upload</mat-icon>
+            <span>Click to upload hero banner image</span>
+          }
+        </button>
+      }
+    </div>
+
+    <mat-form-field appearance="outline" floatLabel="always" class="full">
+      <mat-label>Slide Description</mat-label>
+      <mat-icon matPrefix>description</mat-icon>
+      <textarea matInput rows="2" formControlName="text" placeholder="Enter slide description"></textarea>
+    </mat-form-field>
+
+    <div class="actions full">
+      <button mat-stroked-button type="button" (click)="resetForm()">
+        <mat-icon>{{ editingId() !== null ? 'close' : 'refresh' }}</mat-icon>
+        <span>{{ editingId() !== null ? 'Cancel Edit' : 'Reset' }}</span>
+      </button>
+      <button mat-flat-button color="primary" type="submit" [disabled]="uploadingImage()">
+        <mat-icon>{{ editingId() !== null ? 'save' : 'add' }}</mat-icon>
+        <span>{{ editingId() !== null ? 'Update Slide' : 'Add Slide' }}</span>
+      </button>
+    </div>
+  </form>
+
+  <div class="items-list">
+    @for (slide of slides(); track slide.id) {
+      <div class="item-row">
+        <img
+          [src]="slide.image"
+          [alt]="slide.title"
+          class="row-thumb"
+          title="Click to preview"
+          (click)="openPreview(slide.image, slide.title)" />
+        <div class="row-info">
+          <strong>{{ slide.title }}</strong>
+          <small>{{ slide.eyebrow }} &middot; {{ slide.text }}</small>
+        </div>
+        <div class="row-actions">
+          <button mat-icon-button type="button" color="primary" aria-label="Edit slide" (click)="editSlide(slide)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button type="button" color="warn" aria-label="Delete slide" (click)="deleteSlide(slide)">
+            <mat-icon>delete_outline</mat-icon>
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+</section>

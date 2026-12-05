@@ -1,0 +1,110 @@
+<app-page-header title="Manage Permissions" [breadcrumbs]="breadcrumbs" />
+
+<section class="perm-layout">
+  <div class="perm-card adm-panel">
+    <div class="perm-grid">
+      @for (group of filteredGroups(); track group.key) {
+        <div class="perm-module">
+          <label class="module-head">
+            <span class="adm-switch" [class.checked]="isGroupEnabled(group)">
+              <input
+                type="checkbox"
+                [checked]="isGroupEnabled(group)"
+                (change)="toggleGroup(group.key)" />
+              <span class="track">
+                <span class="thumb">
+                  @if (isGroupEnabled(group)) {
+                    <mat-icon>check</mat-icon>
+                  }
+                </span>
+              </span>
+            </span>
+            <span class="module-title">{{ group.label }}</span>
+          </label>
+
+          <div class="module-sub">Permissions</div>
+
+          <div class="actions-grid">
+            @for (action of actions; track action.key) {
+              <label class="adm-check">
+                <input
+                  type="checkbox"
+                  [checked]="group[action.key]"
+                  (change)="toggleAction(group.key, action.key)" />
+                <span class="box">
+                  @if (group[action.key]) {
+                    <mat-icon>check</mat-icon>
+                  }
+                </span>
+                <span>{{ action.label }}</span>
+              </label>
+            }
+          </div>
+        </div>
+      } @empty {
+        <p class="empty-msg">No permission modules match your search.</p>
+      }
+    </div>
+  </div>
+
+  <aside class="role-card adm-panel">
+    <button
+      type="button"
+      class="role-head"
+      (click)="rolePanelOpen.set(!rolePanelOpen())"
+      [attr.aria-expanded]="rolePanelOpen()">
+      <span class="role-title">Change Role</span>
+      <mat-icon class="chev">{{ rolePanelOpen() ? 'expand_less' : 'expand_more' }}</mat-icon>
+    </button>
+
+    @if (rolePanelOpen()) {
+      <div class="role-body">
+        <label class="enable-all">
+          <span class="adm-switch" [class.checked]="allEnabled()">
+            <input
+              type="checkbox"
+              [checked]="allEnabled()"
+              (change)="toggleAllPermissions()" />
+            <span class="track">
+              <span class="thumb">
+                @if (allEnabled()) {
+                  <mat-icon>check</mat-icon>
+                }
+              </span>
+            </span>
+          </span>
+          <span>Enable all Permissions for this role</span>
+        </label>
+
+        <div class="field">
+          <label for="role-name">Role Name <span class="req">*</span></label>
+          <input id="role-name" type="text" [(ngModel)]="roleName" placeholder="User" />
+        </div>
+
+        <div class="field">
+          <label for="guard-name">Guard Name <span class="req">*</span></label>
+          <input id="guard-name" type="text" [(ngModel)]="guardName" placeholder="web" />
+        </div>
+
+        <div class="field">
+          <label for="role-desc">Description</label>
+          <textarea
+            id="role-desc"
+            rows="3"
+            [(ngModel)]="description"
+            placeholder="Description"></textarea>
+        </div>
+
+        <div class="role-actions">
+          @if (savedMessage()) {
+            <span class="save-status">{{ savedMessage() }}</span>
+          }
+          <button type="button" class="btn-save" (click)="saveChanges()">
+            <mat-icon>save</mat-icon>
+            <span>Save Changes</span>
+          </button>
+        </div>
+      </div>
+    }
+  </aside>
+</section>

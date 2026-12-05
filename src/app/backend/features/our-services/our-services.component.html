@@ -1,0 +1,186 @@
+<app-page-header title="Our Services" [breadcrumbs]="breadcrumbs" />
+
+<section class="adm-panel card">
+  <div class="card-head">
+    <h2>
+      <mat-icon>{{ editingId() !== null ? 'edit_note' : 'add_circle_outline' }}</mat-icon>
+      <span>{{ editingId() !== null ? 'Update Service' : 'Add New Service' }}</span>
+    </h2>
+
+    <button
+      mat-stroked-button
+      type="button"
+      (click)="showForm.set(!showForm())">
+      <mat-icon>{{ showForm() ? 'expand_less' : 'expand_more' }}</mat-icon>
+      <span>{{ showForm() ? 'Hide Form' : 'Show Form' }}</span>
+    </button>
+  </div>
+
+  @if (showForm()) {
+    <form class="service-form" [formGroup]="serviceForm" (ngSubmit)="submitForm()">
+      <mat-form-field appearance="outline" floatLabel="always">
+        <mat-label>Service Name</mat-label>
+        <mat-icon matPrefix>build</mat-icon>
+        <input
+          matInput
+          formControlName="name"
+          placeholder="Enter service name"
+          (input)="onNameInput()" />
+        @if (serviceForm.controls.name.touched && serviceForm.controls.name.hasError('required')) {
+          <mat-error>Service name is required</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" floatLabel="always">
+        <mat-label>Slug</mat-label>
+        <mat-icon matPrefix>link</mat-icon>
+        <input
+          matInput
+          formControlName="slug"
+          placeholder="Enter service slug"
+          (input)="onSlugInput()" />
+        @if (serviceForm.controls.slug.touched && serviceForm.controls.slug.hasError('required')) {
+          <mat-error>Slug is required</mat-error>
+        }
+      </mat-form-field>
+
+      <div class="image-upload-field full">
+        <span class="upload-label">
+          <mat-icon>image</mat-icon>
+          <span>Upload Service Image</span>
+        </span>
+
+        <input
+          #imageInput
+          type="file"
+          accept="image/*"
+          hidden
+          (change)="onImageSelected($event, imageInput)" />
+
+        @if (uploadedImageUrl()) {
+          <div class="image-preview-box">
+            <div class="preview-thumb">
+              <img
+                [src]="uploadedImageUrl()"
+                alt="Uploaded service preview"
+                title="Click to preview"
+                (click)="openPreview(uploadedImageUrl(), serviceForm.controls.name.value || 'Service Image')" />
+              <button
+                type="button"
+                class="remove-img-btn"
+                title="Remove image"
+                aria-label="Remove image"
+                (click)="removeImage(imageInput)">
+                <mat-icon>close</mat-icon>
+              </button>
+            </div>
+
+            <div class="preview-meta">
+              <!-- <span class="cdn-badge">Cloudinary CDN URL</span> -->
+              <a class="cdn-url" [href]="uploadedImageUrl()" target="_blank" rel="noopener">
+                {{ uploadedImageUrl() }}
+              </a>
+              <button
+                mat-stroked-button
+                type="button"
+                class="change-img-btn"
+                [disabled]="uploadingImage()"
+                (click)="imageInput.click()">
+                <mat-icon>upload</mat-icon>
+                <span>Upload Fresh Image</span>
+              </button>
+            </div>
+          </div>
+        } @else {
+          <button
+            type="button"
+            class="upload-dropzone"
+            [class.invalid]="serviceForm.controls.serviceImage.touched && serviceForm.controls.serviceImage.invalid"
+            [disabled]="uploadingImage()"
+            (click)="imageInput.click()">
+            @if (uploadingImage()) {
+              <mat-spinner diameter="22"></mat-spinner>
+              <span>Uploading image to Cloudinary...</span>
+            } @else {
+              <mat-icon>cloud_upload</mat-icon>
+              <span>Click to upload service image (PNG, JPG, WEBP up to 5 MB)</span>
+            }
+          </button>
+
+          @if (serviceForm.controls.serviceImage.touched && serviceForm.controls.serviceImage.hasError('required')) {
+            <span class="upload-error">Service image is required</span>
+          }
+        }
+      </div>
+
+      <mat-form-field appearance="outline" floatLabel="always" class="full">
+        <mat-label>Description</mat-label>
+        <mat-icon matPrefix>description</mat-icon>
+        <textarea
+          matInput
+          rows="3"
+          formControlName="description"
+          placeholder="Enter service description"></textarea>
+        @if (serviceForm.controls.description.touched && serviceForm.controls.description.hasError('required')) {
+          <mat-error>Description is required</mat-error>
+        }
+      </mat-form-field>
+
+      <div class="form-actions full">
+        @if (editingId() !== null) {
+          <button mat-stroked-button type="button" (click)="resetForm()">
+            <mat-icon>close</mat-icon>
+            <span>Cancel Edit</span>
+          </button>
+        } @else {
+          <button mat-stroked-button type="button" (click)="resetForm()">
+            <mat-icon>refresh</mat-icon>
+            <span>Reset</span>
+          </button>
+        }
+
+        <button mat-flat-button color="primary" type="submit" [disabled]="uploadingImage()">
+          <mat-icon>{{ editingId() !== null ? 'save' : 'add' }}</mat-icon>
+          <span>{{ editingId() !== null ? 'Update Service' : 'Add Service' }}</span>
+        </button>
+      </div>
+    </form>
+  }
+</section>
+
+<section class="adm-panel card">
+  <div class="card-head">
+    <h2>
+      <mat-icon>table_chart</mat-icon>
+      <span>Services List ({{ services().length }})</span>
+    </h2>
+
+    <div class="table-actions">
+      <button mat-stroked-button type="button" (click)="clearFilters()">
+        <mat-icon>filter_alt_off</mat-icon>
+        <span>Clear Filters</span>
+      </button>
+      <button mat-stroked-button type="button" (click)="loadServices()">
+        <mat-icon>sync</mat-icon>
+        <span>Refresh</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="grid-wrap">
+    <ag-grid-angular
+      class="services-grid"
+      [theme]="gridTheme()"
+      [rowData]="services()"
+      [columnDefs]="colDefs"
+      [defaultColDef]="defaultColDef"
+      [quickFilterText]="theme.searchQuery()"
+      [pagination]="true"
+      [paginationPageSize]="10"
+      [paginationPageSizeSelector]="[5, 10, 25, 50]"
+      [rowHeight]="46"
+      (gridReady)="onGridReady($event)"
+      (cellClicked)="onCellClicked($event)">
+    </ag-grid-angular>
+  </div>
+</section>

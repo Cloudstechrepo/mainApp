@@ -1,0 +1,74 @@
+.confirm-dialog {
+  padding: 22px 24px 20px;
+  background: var(--adm-surface, #ffffff);
+  color: var(--adm-text, #1e293b);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.dialog-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgb(209 41 61 / .12);
+  color: var(--adm-danger, #d1293d);
+  display: grid;
+  place-items: center;
+  margin-bottom: 2px;
+
+  mat-icon {
+    font-size: 26px;
+    width: 26px;
+    height: 26px;
+  }
+}
+
+.dialog-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--adm-text, #0f172a);
+}
+
+.dialog-message {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--adm-text-muted, #64748b);
+  max-width: 320px;
+}
+
+.item-chip {
+  max-width: 100%;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--adm-surface-2, #f8fafd);
+  border: 1px solid var(--adm-border, #e2e8f0);
+  color: var(--adm-text, #1e293b);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 10px;
+
+  button {
+    min-width: 104px;
+  }
+}
+
+.btn-danger {
+  background: var(--adm-danger, #d1293d) !important;
+  color: #ffffff !important;
+}

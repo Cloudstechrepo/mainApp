@@ -1,9 +1,68 @@
 <app-page-header title="Manage Permissions" [breadcrumbs]="breadcrumbs" />
 
 <section class="perm-layout">
+  <aside class="roles-card adm-panel" aria-label="Roles list">
+    <div class="roles-head">
+      <h2>Roles ({{ roles().length }})</h2>
+      <p>Select a role to configure its sidebar module permissions</p>
+    </div>
+
+    <ul class="roles-list">
+      @for (role of roles(); track role.id) {
+        <li>
+          <button
+            type="button"
+            class="role-item"
+            [class.active]="selectedRole().id === role.id"
+            (click)="selectRole(role.id)">
+            <span class="role-icon">
+              <mat-icon>{{ role.icon }}</mat-icon>
+            </span>
+            <span class="role-meta">
+              <strong>{{ role.name }}</strong>
+              <small>{{ enabledModuleCount(role) }} / {{ role.modules.length }} modules</small>
+            </span>
+            <mat-icon class="role-arrow">chevron_right</mat-icon>
+          </button>
+        </li>
+      }
+    </ul>
+  </aside>
+
   <div class="perm-card adm-panel">
+    <div class="perm-header">
+      <div>
+        <h2>{{ selectedRole().name }} Permissions</h2>
+        <p>{{ selectedRole().description }}</p>
+      </div>
+
+      <div class="perm-header-actions">
+        <label class="enable-all">
+          <span class="adm-switch" [class.checked]="allEnabled()">
+            <input
+              type="checkbox"
+              [checked]="allEnabled()"
+              (change)="toggleAllPermissions()" />
+            <span class="track">
+              <span class="thumb">
+                @if (allEnabled()) {
+                  <mat-icon>check</mat-icon>
+                }
+              </span>
+            </span>
+          </span>
+          <span>Enable All</span>
+        </label>
+
+        <button type="button" class="btn-save" (click)="saveChanges()">
+          <mat-icon>save</mat-icon>
+          <span>Save Changes</span>
+        </button>
+      </div>
+    </div>
+
     <div class="perm-grid">
-      @for (group of filteredGroups(); track group.key) {
+      @for (group of filteredModules(); track group.key) {
         <div class="perm-module">
           <label class="module-head">
             <span class="adm-switch" [class.checked]="isGroupEnabled(group)">
@@ -19,6 +78,7 @@
                 </span>
               </span>
             </span>
+            <mat-icon class="module-icon">{{ group.icon }}</mat-icon>
             <span class="module-title">{{ group.label }}</span>
           </label>
 
@@ -42,69 +102,8 @@
           </div>
         </div>
       } @empty {
-        <p class="empty-msg">No permission modules match your search.</p>
+        <p class="empty-msg">No sidebar modules match your search.</p>
       }
     </div>
   </div>
-
-  <aside class="role-card adm-panel">
-    <button
-      type="button"
-      class="role-head"
-      (click)="rolePanelOpen.set(!rolePanelOpen())"
-      [attr.aria-expanded]="rolePanelOpen()">
-      <span class="role-title">Change Role</span>
-      <mat-icon class="chev">{{ rolePanelOpen() ? 'expand_less' : 'expand_more' }}</mat-icon>
-    </button>
-
-    @if (rolePanelOpen()) {
-      <div class="role-body">
-        <label class="enable-all">
-          <span class="adm-switch" [class.checked]="allEnabled()">
-            <input
-              type="checkbox"
-              [checked]="allEnabled()"
-              (change)="toggleAllPermissions()" />
-            <span class="track">
-              <span class="thumb">
-                @if (allEnabled()) {
-                  <mat-icon>check</mat-icon>
-                }
-              </span>
-            </span>
-          </span>
-          <span>Enable all Permissions for this role</span>
-        </label>
-
-        <div class="field">
-          <label for="role-name">Role Name <span class="req">*</span></label>
-          <input id="role-name" type="text" [(ngModel)]="roleName" placeholder="User" />
-        </div>
-
-        <div class="field">
-          <label for="guard-name">Guard Name <span class="req">*</span></label>
-          <input id="guard-name" type="text" [(ngModel)]="guardName" placeholder="web" />
-        </div>
-
-        <div class="field">
-          <label for="role-desc">Description</label>
-          <textarea
-            id="role-desc"
-            rows="3"
-            [(ngModel)]="description"
-            placeholder="Description"></textarea>
-        </div>
-
-        <div class="role-actions">
-          @if (savedMessage()) {
-            <span class="save-status">{{ savedMessage() }}</span>
-          }
-          <button type="button" class="btn-save" (click)="saveChanges()">
-            <mat-icon>save</mat-icon>
-            <span>Save Changes</span>
-          </button>
-        </div>
-      </div>
-    }
-  </aside>
 </section>

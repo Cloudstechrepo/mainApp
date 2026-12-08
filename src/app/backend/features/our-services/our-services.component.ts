@@ -64,11 +64,14 @@ export class OurServicesComponent implements OnInit {
   uploadingImage = signal(false);
   uploadedImageUrl = signal('');
 
-  readonly gridTheme = computed(() =>
-    this.theme.mode() === 'dark'
-      ? themeQuartz.withPart(colorSchemeDarkBlue)
-      : themeQuartz.withPart(colorSchemeLight)
-  );
+  readonly gridTheme = computed(() => {
+    const scheme = this.theme.mode() === 'dark' ? colorSchemeDarkBlue : colorSchemeLight;
+    return themeQuartz.withPart(scheme).withParams({
+      headerFontSize: 14,
+      headerFontWeight: 400,
+      cellFontSize: 12,
+    });
+  });
 
   serviceForm = this.fb.nonNullable.group({
     name: ['', [Validators.required, Validators.maxLength(120)]],

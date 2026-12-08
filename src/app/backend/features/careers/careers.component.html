@@ -1,66 +1,135 @@
 <app-page-header title="Careers" [breadcrumbs]="breadcrumbs" />
 
-<section class="card adm-panel">
-  <div class="toolbar">
-    <h2>Job Openings ({{ filteredJobs().length }})</h2>
-    <button type="button" class="btn-primary" (click)="showForm.set(!showForm())">
-      <mat-icon>{{ showForm() ? 'close' : 'add' }}</mat-icon>
-      <span>{{ showForm() ? 'Cancel' : 'Add Opening' }}</span>
+<section class="adm-panel card">
+  <div class="card-head">
+    <h2>
+      <mat-icon>{{ editingId() !== null ? 'edit_note' : 'work_outline' }}</mat-icon>
+      <span>{{ editingId() !== null ? 'Update Job Opening' : 'Add Job Opening' }}</span>
+    </h2>
+
+    <button
+      mat-stroked-button
+      type="button"
+      (click)="showForm.set(!showForm())">
+      <mat-icon>{{ showForm() ? 'expand_less' : 'expand_more' }}</mat-icon>
+      <span>{{ showForm() ? 'Hide Form' : 'Show Form' }}</span>
     </button>
   </div>
 
   @if (showForm()) {
-    <form class="add-row" (ngSubmit)="addJob()">
-      <input type="text" [(ngModel)]="newTitle" name="title" placeholder="Job Title" required />
-      <input type="text" [(ngModel)]="newDepartment" name="department" placeholder="Department" required />
-      <input type="text" [(ngModel)]="newLocation" name="location" placeholder="Location" />
-      <button type="submit" class="btn-primary">Post</button>
+    <form class="career-form" [formGroup]="careerForm" (ngSubmit)="submitForm()">
+      <mat-form-field appearance="outline" floatLabel="always">
+        <mat-label>Job Title / Role</mat-label>
+        <mat-icon matPrefix>work</mat-icon>
+        <input matInput formControlName="title" placeholder="Enter job title" />
+        @if (careerForm.controls.title.touched && careerForm.controls.title.hasError('required')) {
+          <mat-error>Job title is required</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" floatLabel="always">
+        <mat-label>Department</mat-label>
+        <mat-icon matPrefix>apartment</mat-icon>
+        <input matInput formControlName="department" placeholder="Enter department" />
+        @if (careerForm.controls.department.touched && careerForm.controls.department.hasError('required')) {
+          <mat-error>Department is required</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" floatLabel="always">
+        <mat-label>Location</mat-label>
+        <mat-icon matPrefix>location_on</mat-icon>
+        <input matInput formControlName="location" placeholder="e.g. Remote, Bengaluru" />
+        @if (careerForm.controls.location.touched && careerForm.controls.location.hasError('required')) {
+          <mat-error>Location is required</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" floatLabel="always">
+        <mat-label>Job Type</mat-label>
+        <mat-icon matPrefix>schedule</mat-icon>
+        <mat-select formControlName="jobType">
+          @for (type of jobTypes; track type) {
+            <mat-option [value]="type">{{ type }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" floatLabel="always">
+        <mat-label>Experience</mat-label>
+        <mat-icon matPrefix>workspace_premium</mat-icon>
+        <input matInput formControlName="experience" placeholder="e.g. 2-4 Years" />
+        @if (careerForm.controls.experience.touched && careerForm.controls.experience.hasError('required')) {
+          <mat-error>Experience is required</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" floatLabel="always">
+        <mat-label>Status</mat-label>
+        <mat-icon matPrefix>toggle_on</mat-icon>
+        <mat-select formControlName="open">
+          <mat-option [value]="true">Open</mat-option>
+          <mat-option [value]="false">Closed</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" floatLabel="always" class="full">
+        <mat-label>Job Description</mat-label>
+        <mat-icon matPrefix>description</mat-icon>
+        <textarea
+          matInput
+          rows="3"
+          formControlName="description"
+          placeholder="Enter job responsibilities, skills, and requirements"></textarea>
+        @if (careerForm.controls.description.touched && careerForm.controls.description.hasError('required')) {
+          <mat-error>Job description is required</mat-error>
+        }
+      </mat-form-field>
+
+      <div class="form-actions full">
+        <button mat-stroked-button type="button" (click)="resetForm()">
+          <mat-icon>{{ editingId() !== null ? 'close' : 'refresh' }}</mat-icon>
+          <span>{{ editingId() !== null ? 'Cancel Edit' : 'Reset' }}</span>
+        </button>
+
+        <button mat-flat-button color="primary" type="submit">
+          <mat-icon>{{ editingId() !== null ? 'save' : 'add' }}</mat-icon>
+          <span>{{ editingId() !== null ? 'Update Opening' : 'Add Opening' }}</span>
+        </button>
+      </div>
     </form>
   }
+</section>
 
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Role</th>
-          <th>Department</th>
-          <th>Location</th>
-          <th>Status</th>
-          <th class="right">Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (job of filteredJobs(); track job.id) {
-          <tr>
-            <td><strong>{{ job.title }}</strong></td>
-            <td class="muted">{{ job.department }}</td>
-            <td class="muted">{{ job.location }}</td>
-            <td>
-              <button
-                type="button"
-                class="status-pill"
-                [class.active]="job.open"
-                (click)="toggleOpen(job.id)">
-                {{ job.open ? 'Open' : 'Closed' }}
-              </button>
-            </td>
-            <td class="right">
-              <button
-                type="button"
-                class="icon-btn"
-                title="Remove opening"
-                aria-label="Remove opening"
-                (click)="removeJob(job.id)">
-                <mat-icon>delete_outline</mat-icon>
-              </button>
-            </td>
-          </tr>
-        } @empty {
-          <tr>
-            <td colspan="5" class="empty">No job openings match your search.</td>
-          </tr>
-        }
-      </tbody>
-    </table>
+<section class="adm-panel card">
+  <div class="card-head">
+    <h2>
+      <mat-icon>table_chart</mat-icon>
+      <span>Job Openings ({{ jobs().length }})</span>
+    </h2>
+
+    <div class="table-actions">
+      <button mat-stroked-button type="button" (click)="clearFilters()">
+        <mat-icon>filter_alt_off</mat-icon>
+        <span>Clear Filters</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="grid-wrap">
+    <ag-grid-angular
+      class="careers-grid"
+      [theme]="gridTheme()"
+      [rowData]="jobs()"
+      [columnDefs]="colDefs"
+      [defaultColDef]="defaultColDef"
+      [quickFilterText]="theme.searchQuery()"
+      [pagination]="true"
+      [paginationPageSize]="10"
+      [paginationPageSizeSelector]="[5, 10, 25, 50]"
+      [rowHeight]="46"
+      (gridReady)="onGridReady($event)"
+      (cellClicked)="onCellClicked($event)">
+    </ag-grid-angular>
   </div>
 </section>

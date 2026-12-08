@@ -52,10 +52,9 @@ export const NAV_GROUPS: NavGroup[] = [
   // },
   {
     label: 'Manage ACCOUNT',
-    items: [
-    { label: 'Profile', icon: 'account_circle', route: '/admin/profile' },  
+    items: [   
     { label: 'Users', icon: 'group', route: '/admin/users' },
-    { label: 'Roles & Permissions', icon: 'verified_user', route: '/admin/roles-permission' },
+    { label: 'Administrators', icon: 'verified_user', route: '/admin/roles-permission' },
     ],
   },
 ];

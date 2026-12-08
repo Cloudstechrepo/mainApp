@@ -131,3 +131,30 @@ html[data-admin-theme] {
   border-radius: var(--adm-radius-lg);
   box-shadow: var(--adm-shadow);
 }
+
+// Consistent typography across every backend HTML table and AG Grid table
+html[data-admin-theme] .adm-main {
+  table {
+    font-size: 12px;
+
+    th {
+      font-size: 14px;
+      font-weight: 400;
+    }
+
+    td {
+      font-size: 12px;
+    }
+  }
+
+  ag-grid-angular {
+    .ag-header-cell-text {
+      font-size: 14px;
+      font-weight: 400;
+    }
+
+    .ag-cell {
+      font-size: 12px;
+    }
+  }
+}

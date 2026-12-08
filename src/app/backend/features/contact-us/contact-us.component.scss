@@ -31,13 +31,13 @@
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13.5px;
+  font-size: 12px;
 
   th {
     text-align: left;
     padding: 8px 10px;
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 14px;
+    font-weight: 400;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--adm-text-muted);
@@ -46,6 +46,7 @@ table {
 
   td {
     padding: 11px 10px;
+    font-size: 12px;
     border-bottom: 1px solid var(--adm-border);
 
     strong {

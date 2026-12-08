@@ -6,43 +6,205 @@
 
 .perm-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 316px;
+  grid-template-columns: 280px minmax(0, 1fr);
   gap: var(--adm-gap);
   align-items: start;
 }
 
+.roles-card {
+  padding: 16px;
+}
+
+.roles-head {
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--adm-border);
+
+  h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 3px 0 0;
+    font-size: 12px;
+    color: var(--adm-text-muted);
+    line-height: 1.4;
+  }
+}
+
+.roles-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.role-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-md);
+  background: var(--adm-surface-2);
+  color: var(--adm-text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    border-color: var(--adm-accent);
+  }
+
+  &.active {
+    background: var(--adm-accent-soft);
+    border-color: var(--adm-accent);
+
+    .role-icon {
+      background: var(--adm-accent);
+      color: #fff;
+    }
+
+    strong {
+      color: var(--adm-accent);
+    }
+
+    .role-arrow {
+      color: var(--adm-accent);
+    }
+  }
+}
+
+.role-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--adm-surface);
+  border: 1px solid var(--adm-border);
+  color: var(--adm-accent);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.role-meta {
+  flex: 1;
+  min-width: 0;
+
+  strong {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  small {
+    display: block;
+    font-size: 11.5px;
+    color: var(--adm-text-muted);
+  }
+}
+
+.role-arrow {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  color: var(--adm-text-muted);
+}
+
 .perm-card {
-  padding: 24px 26px 28px;
+  padding: 18px 24px 24px;
+}
+
+.perm-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--adm-border);
+
+  h2 {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--adm-text-muted);
+  }
+}
+
+.perm-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.enable-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
 }
 
 .perm-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px 24px;
+  gap: 24px 22px;
 }
 
 .perm-module {
   min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-md);
+  background: var(--adm-surface-2);
 }
 
 .module-head {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   cursor: pointer;
   user-select: none;
 }
 
+.module-icon {
+  font-size: 17px;
+  width: 17px;
+  height: 17px;
+  color: var(--adm-accent);
+}
+
 .module-title {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--adm-text);
 }
 
 .module-sub {
   margin: 8px 0 10px;
-  padding-left: 4px;
-  font-size: 12.5px;
+  padding-left: 2px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--adm-text-muted);
 }
@@ -50,8 +212,8 @@
 .actions-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 14px;
-  padding-left: 4px;
+  gap: 9px 12px;
+  padding-left: 2px;
 }
 
 .adm-switch {
@@ -116,10 +278,10 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   cursor: pointer;
   user-select: none;
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--adm-text);
 
   input {
@@ -165,126 +327,15 @@
   color: var(--adm-text-muted);
 }
 
-.role-card {
-  padding: 18px 20px 20px;
-}
-
-.role-head {
-  all: unset;
-  box-sizing: border-box;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  cursor: pointer;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--adm-border);
-
-  .role-title {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--adm-text);
-  }
-
-  .chev {
-    font-size: 20px;
-    width: 20px;
-    height: 20px;
-    color: var(--adm-text-muted);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--adm-accent);
-    border-radius: 4px;
-  }
-}
-
-.role-body {
-  padding-top: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.enable-all {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--adm-text);
-  cursor: pointer;
-  user-select: none;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-
-  label {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--adm-text);
-
-    .req {
-      color: var(--adm-danger);
-    }
-  }
-
-  input,
-  textarea {
-    width: 100%;
-    padding: 8px 11px;
-    border: 1px solid var(--adm-input-border);
-    border-radius: var(--adm-radius-md);
-    background: var(--adm-surface);
-    color: var(--adm-text);
-    font: inherit;
-    font-size: 13.5px;
-    outline: none;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
-
-    &::placeholder {
-      color: var(--adm-text-muted);
-    }
-
-    &:focus {
-      border-color: var(--adm-accent);
-      box-shadow: 0 0 0 3px var(--adm-accent-soft);
-    }
-  }
-
-  textarea {
-    resize: vertical;
-    min-height: 76px;
-  }
-}
-
-.role-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 4px;
-}
-
-.save-status {
-  font-size: 12px;
-  color: var(--adm-success);
-  font-weight: 500;
-}
-
 .btn-save {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   border: 0;
   border-radius: var(--adm-radius-md);
-  padding: 9px 16px;
+  padding: 8px 16px;
   background: var(--adm-accent);
   color: #fff;
-  font: inherit;
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -298,11 +349,6 @@
 
   &:hover {
     background: var(--adm-accent-hover);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--adm-accent);
-    outline-offset: 2px;
   }
 }
 
